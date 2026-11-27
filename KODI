@@ -1,0 +1,103 @@
+import java.util.ArrayList;
+
+public class Pajisja1 {
+    public static void main(String[] args){
+        System.out.println("Oferta e pare");
+        Oferta oferta1 = new Oferta(3);
+        Kamera kamera1 = new Kamera("Kamera");
+        RegjAudio audio1 = new RegjAudio("Regjistruesi i audios");
+        Drita drita1 = new Drita("Drita e studios");
+        oferta1.shtoPajisje(kamera1);
+        oferta1.shtoPajisje(audio1);
+        oferta1.shtoPajisje(drita1);
+        oferta1.shfaqOferten();
+
+        //pjesa e dyte e dorezimit
+        System.out.println("Oferta e dyte");
+        Oferta oferta2 = new Oferta(4);
+        Kamera kamera2 = new Kamera("Kamera rezerve");
+        Kamera kamera3 = new Kamera("Kamera e prof. Blendit");
+        Drita drita2 = new Drita("Drita e vogel");
+        oferta2.shtoPajisje(kamera2);
+        oferta2.shtoPajisje(kamera3);
+        oferta2.shtoPajisje(drita2);
+        oferta2.shfaqOferten();
+    }
+}
+
+abstract class Pajisja{
+    private String emriPajisjes;
+    public Pajisja(String emriPajisjes) {
+        this.emriPajisjes = emriPajisjes;
+    }
+    public String getEmri(){
+        return emriPajisjes;
+    }
+    public void setEmri(String emriPajisjes){
+        this.emriPajisjes = emriPajisjes;
+    }
+    public abstract float llogCmimi(int oret);
+
+}
+class Kamera extends Pajisja{
+    public Kamera(String emriPajisjes) {
+        super(emriPajisjes);
+    }
+    @Override
+    public float llogCmimi(int oret){
+        float cmimi = 5*oret;
+        return cmimi;
+    }
+}
+class RegjAudio extends Pajisja{
+    public RegjAudio(String emriPajisjes) {
+        super(emriPajisjes);
+    }
+    @Override
+    public float llogCmimi(int oret){
+        return 6;
+    }
+
+}
+class Drita extends Pajisja{
+    public Drita(String emriPajisjes) {
+        super(emriPajisjes);
+    }
+    @Override
+    public float llogCmimi(int oret){
+        if(oret <= 2){
+            float cmimi = oret*4;
+            return cmimi;
+        }
+        else{
+            float cmimi = 8 + ((oret - 2)*2);
+            return cmimi;
+        }
+    }
+}
+class Oferta{
+    private ArrayList<Pajisja> pajisjet = new ArrayList<>();
+    private int oret;
+    public Oferta(int oret) {
+        if (oret <= 0) {
+            throw new IllegalArgumentException("Numri i oreve duhet te jete me i madh se zero.");
+        }
+        this.oret = oret;
+    }
+    public void shtoPajisje(Pajisja p){
+        pajisjet.add(p);
+    }
+    public float totali(){
+        float totali = 0;
+        for (Pajisja p : pajisjet){
+            totali += p.llogCmimi(oret);
+        }
+        return totali;
+    }
+    public void shfaqOferten(){
+        for (Pajisja p : pajisjet){
+            System.out.println(p.getEmri() + " - " + p.llogCmimi(oret) + " euro");
+        }
+        System.out.println("Gjithsej - " + totali() + " euro");
+    }
+}
